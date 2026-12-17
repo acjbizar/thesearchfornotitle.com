@@ -14,7 +14,7 @@ $pink = $pinks[rand(0, $c)];
 
 imagefill($img, 0, 0, $pink);
 
-imagefilledrectangle($img, 0, $h / PHI, $w - 1, $h, 0xcccccc);
+imagefilledrectangle($img, 0, (int) ($h / PHI), $w - 1, $h - 1, 0xcccccc);
 
 header('Content-Type: image/png');
 

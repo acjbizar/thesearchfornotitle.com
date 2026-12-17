@@ -1,0 +1,22 @@
+{
+    "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+    "lang": "en",
+    "dir": "ltr",
+    "name": "The Search for No Title",
+    "short_name": "The Search",
+    "description": "A monument to a forgotten composition.",
+    "display": "fullscreen",
+    "icons": [
+        {
+            "src": "https://thesearchfornotitle.com/apple-touch-icon-precomposed.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "start_url": ".",
+    "scope": "/",
+    "id": "https://thesearchfornotitle.com/",
+    "theme_color": "#ffc0cb",
+    "background_color": "#cccccc"
+}

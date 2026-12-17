@@ -1,4 +1,7 @@
 
-Header set X-UA-Compatible "IE=edge"
-Options +MultiViews
+Options -Indexes +MultiViews
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
 
