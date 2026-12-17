@@ -10,12 +10,12 @@
     <meta name="theme-color" content="#ffc0cb">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:creator" content="@ACJ">
-    <meta name="viewport" content="initial-scale=1.0,user-scalable=no,width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="fb:admins" content="509248955">
     <meta property="og:description" content="“The Search for No Title” by Alexander Christiaan Jacob, 2012. A monument to a forgotten composition.">
     <meta property="og:image" content="https://thesearchfornotitle.com/icon-256x256.png">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="256">
+    <meta property="og:image:width" content="256">
     <meta property="og:title" content="The Search for No Title">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://thesearchfornotitle.com/">
@@ -25,15 +25,18 @@
     <link rel="canonical" href="https://thesearchfornotitle.com/">
     <link rel="help" href="https://github.com/acjbizar/thesearchfornotitle.com">
     <link rel="icon" href="https://thesearchfornotitle.com/favicon.png">
-    <link rel="manifest" href="https://thesearchfornotitle.com/manifest.json">
+    <link rel="manifest" href="https://thesearchfornotitle.com/manifest.webmanifest">
     <style>
-        *{border:0;margin:0;outline:0;padding:0;text-decoration:none}
-        body,canvas,html{display:block;height:100%;overflow:hidden;width:100%}
+        html,body{height:100%;margin:0;width:100%}
+        html{background:#ccc}
+        #artwork{appearance:none;-webkit-appearance:none;background:transparent;border:0;cursor:pointer;display:block;height:100%;margin:0;padding:0;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}
+        canvas{display:block;height:100%;width:100%}
+        #artwork:focus-visible::after{border:2px solid #fff;box-shadow:inset 0 0 0 2px #000;content:'';inset:2px;pointer-events:none;position:absolute}
+        #status:not(:empty),noscript{position:absolute;top:1em;left:1em;right:1em;font:1rem sans-serif}
     </style>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-6227584-61"></script>
     <script type="application/ld+json">
         {
-            "@context": "http://schema.org",
+            "@context": "https://schema.org",
             "@type": "VisualArtwork",
             "name": "The Search for No Title",
             "image": "https://thesearchfornotitle.com/apple-touch-icon-precomposed.png",
@@ -49,46 +52,53 @@
             ],
             "artform": "website",
             "accessModeSufficient": "visual",
-            "interactivityType": "mixed"
+            "interactivityType": "mixed",
+            "dateCreated": "2012"
         }
     </script>
 </head>
 <body>
-<canvas id="content" height="576" role="main" width="576">This website requires <code>html:canvas</code> support.</canvas>
-<noscript>
-    <p>This website requires <i>JavaScript</i> support.</p>
-</noscript>
+<button id="artwork" type="button" aria-label="Choose another shade of pink" disabled>
+    <canvas id="content" height="576" width="576" aria-hidden="true">This website requires Canvas support.</canvas>
+</button>
+<p id="status" role="status"></p>
+<noscript><p>This website requires <i>JavaScript</i> support.</p></noscript>
 <script>
-
     "use strict";
 
-    const PHI = (1+ Math.sqrt(5))/2;
+    const PHI = (1 + Math.sqrt(5)) / 2;
     const pinks = ['FFC0CB', 'FFB6C1', 'FF69B4', 'FF1493', 'F1DDCF', 'FFDDF4', 'F9CCCA', 'F4C2C2', 'E8CCD7', 'EFBBCC', 'F2BDCD', 'FFB7C5', 'FFA6C9', 'FC89AC', 'F19CBB', 'E68FAC', 'DE6FA1', 'E4717A', 'F88379', 'DEA5A4', 'D7837F', 'C4AEAD', 'E75480', 'DE5285', 'FB607F', 'FF007F', 'FF6FFF', 'FC0FC0', 'CF6BA9', 'CC33CC'];
+    const control = document.getElementById("artwork");
+    const canvas = document.getElementById("content");
+    const context = canvas.getContext("2d");
+    const status = document.getElementById("status");
+    let pink;
 
-    function draw()
-    {
-        let pink = pinks[Math.floor(Math.random() * pinks.length)];
-        let canvas = document.getElementById("content");
-        let context = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    function paint() {
+        const width = Math.max(1, control.clientWidth);
+        const height = Math.max(1, control.clientHeight);
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+        const split = Math.floor(height / PHI);
         context.fillStyle = "#" + pink;
-        context.fillRect(0, 0, canvas.width, Math.floor(canvas.height / PHI));
+        context.fillRect(0, 0, width, split);
         context.fillStyle = "#CCCCCC";
-        context.fillRect(0, Math.floor(canvas.height / PHI), canvas.width, Math.ceil(canvas.height - canvas.height / PHI));
-
-        canvas.ontouchstart = draw;
+        context.fillRect(0, split, width, height - split);
     }
 
-    window.onload = draw;
-    window.onmousedown = draw;
+    function draw() {
+        pink = pinks[Math.floor(Math.random() * pinks.length)];
+        paint();
+    }
 
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'UA-6227584-61');
-
+    if (context) {
+        control.disabled = false;
+        control.onclick = draw;
+        window.addEventListener("resize", paint, false);
+        draw();
+    } else {
+        status.textContent = "This artwork requires Canvas 2D support.";
+    }
 </script>
 </body>
 </html>
